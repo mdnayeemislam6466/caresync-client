@@ -1,26 +1,60 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7faff;
+  --foreground: #0b1b34;
+  --card: #ffffff;
+  --muted: #eef3fb;
+  --muted-foreground: #5a6b85;
+  --border: #dde6f3;
+  --primary: #0b5ed7;
+  --primary-foreground: #ffffff;
+  --navy: #0b2a5b;
+  --success: #12805c;
+  --warning: #b45309;
+  --danger: #c62828;
+}
+
+.dark {
+  --background: #07111f;
+  --foreground: #e8eef9;
+  --card: #0d1b30;
+  --muted: #12233d;
+  --muted-foreground: #93a4bf;
+  --border: #1d3355;
+  --primary: #4b92ff;
+  --primary-foreground: #04101f;
+  --navy: #9cc2ff;
+  --success: #3ccf9b;
+  --warning: #f2b34c;
+  --danger: #ff7a7a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-navy: var(--navy);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+  --radius-card: 1rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
+
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+*:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
