@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CareSync Client
 
-## Getting Started
+Next.js (App Router, TypeScript, Tailwind CSS v4) front end for **CareSync - Next-Gen Telehealth & Specialist Care Booking Platform**.
 
-First, run the development server:
+- Live site: _add after deployment_ (planned: https://caresync-health.vercel.app)
+- Client repository: https://github.com/mdnayeemislam6466/caresync-client
+- Server repository: _add your caresync-server URL_ (see `caresync-server/README.md` for the API)
 
+## Features
+- Responsive, role-aware navbar and footer, dark/light theme (persisted)
+- Home with live specialists, departments, statistics and testimonials from the database
+- Find Specialists: server-side search, department/location/fee filters, sorting, pagination
+- Doctor details with reviews, slot picker, booking and redirect to SSLCommerz payment
+- Patient dashboard: appointments, cancellation, payment history, PDF receipts, prescriptions, reviews
+- Doctor dashboard: aggregation-based analytics, slot CRUD, patient queue, prescriptions and notes, profile for verification
+- Admin dashboard: doctor verification (approve/reject with reason/revoke/suspend), users, appointments, read-only transaction audit
+- AI Health Assistant with emergency banner and database doctor suggestions
+- Profile with ImgBB upload (proxied through the backend), saved specialists
+- Sonner toasts and accessible confirm dialogs instead of `alert()` / `confirm()`
+
+## Stack
+Next.js 15, React 19, TypeScript, Tailwind v4, Lucide, Motion, React Hook Form + Zod, Sonner, Fontsource fonts.
+UI primitives are small shadcn-style components written in `src/components/ui` (the shadcn CLI was not run).
+
+## Setup
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
+npm install
+npm run dev        # http://localhost:3000  (server must run on NEXT_PUBLIC_API_URL)
+npm run lint && npx tsc --noEmit && npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | CareSync server base URL. Next.js rewrites `/api/*` to it so the httpOnly auth cookie stays first-party. |
+| `NEXT_PUBLIC_APP_URL` | Public URL of this client |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Optional, enables Google sign-in (same id as the server's `GOOGLE_CLIENT_ID`) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Server `CLIENT_URL` must be this site's origin; server `API_URL` must be publicly reachable for payment callbacks.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment (Vercel)
+Import the repo, set the variables above (production `NEXT_PUBLIC_API_URL` = Render URL), deploy.
+Direct reloads of dashboards work: `middleware.ts` redirects unauthenticated requests to `/login` and each dashboard re-checks the role.
 
-## Learn More
+## Test accounts
+Run `npm run seed` (and optionally `npm run seed -- --demo`) in the server repo.
+Admin: `admin@caresync.com` / `Admin@1234` is created only when `ADMIN_EMAIL`/`ADMIN_PASSWORD` are unset outside production. Demo doctors/patient use `Demo@1234` and are fictional.
 
-To learn more about Next.js, take a look at the following resources:
+## Screenshots
+_Add screenshots after deployment._
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Status
+See `PROJECT_PROGRESS.md` for what is verified and what still needs real credentials or a database.
