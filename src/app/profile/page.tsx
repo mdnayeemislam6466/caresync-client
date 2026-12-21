@@ -64,7 +64,7 @@ export default function Profile() {
       <Card className="mt-6 p-6">
         <div className="flex items-center gap-4">
           <div className="relative">
-            {image ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={image} alt="Your profile" className="h-20 w-20 rounded-full object-cover" /> : <span className="grid h-20 w-20 place-items-center rounded-full bg-primary text-xl font-bold text-primary-foreground">{initials(user.name)}</span>}
+            {image ? <img src={image} alt="Your profile" className="h-20 w-20 rounded-full object-cover" /* eslint-disable-line @next/next/no-img-element */ /> : <span className="grid h-20 w-20 place-items-center rounded-full bg-primary text-xl font-bold text-primary-foreground">{initials(user.name)}</span>}
             <button type="button" onClick={() => file.current?.click()} aria-label="Change profile photo" className="absolute -bottom-1 -right-1 grid h-8 w-8 place-items-center rounded-full border border-border bg-card shadow"><Camera className="h-4 w-4" /></button>
             <input ref={file} type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void upload(f); e.target.value = ""; }} />
           </div>

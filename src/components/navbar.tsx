@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { CalendarDays, ChevronDown, LayoutDashboard, LogOut, Menu, Settings, X } from "lucide-react";
+import { CalendarDays, ChevronDown, Heart, LayoutDashboard, LogOut, Menu, Settings, X } from "lucide-react";
 import { toast } from "sonner";
 import { Logo } from "./logo";
 import { ThemeToggle } from "@/providers/theme-toggle";
@@ -86,6 +86,7 @@ export function Navbar() {
                   {user.role !== "admin" && (
                     <Link role="menuitem" href={dash + (user.role === "operator" ? "?tab=queue" : "?tab=appointments")} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-muted"><CalendarDays className="h-4 w-4" />{queueLabel}</Link>
                   )}
+                  {user.role === "user" && <Link role="menuitem" href="/saved" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-muted"><Heart className="h-4 w-4" />Saved Specialists</Link>}
                   <Link role="menuitem" href="/profile" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-muted"><Settings className="h-4 w-4" />Profile Settings</Link>
                   <button role="menuitem" onClick={doLogout} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-danger hover:bg-muted"><LogOut className="h-4 w-4" />Logout</button>
                 </div>

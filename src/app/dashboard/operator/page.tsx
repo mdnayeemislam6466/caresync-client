@@ -264,7 +264,7 @@ function DoctorProfileForm() {
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<ProfForm>({ resolver: zodResolver(profSchema) as never, defaultValues: { inPerson: true, online: true } });
 
   useEffect(() => {
-    Promise.all([api<{ items: { slug: string; name: string }[] }>("/departments"), api<{ profile: Record<string, any> | null }>("/doctors/me/profile")]).then(([d, p]) => {
+    Promise.all([api<{ items: { slug: string; name: string }[] }>("/departments"), api<{ profile: (Record<string, unknown> & { qualifications?: string[]; modes: string[] }) | null }>("/doctors/me/profile")]).then(([d, p]) => {
       setDepts(d.items);
       if (p.profile) reset({ ...p.profile, qualifications: (p.profile.qualifications ?? []).join(", "), inPerson: p.profile.modes.includes("In-Person"), online: p.profile.modes.includes("Online") } as never);
     }).catch((e) => toast.error(errMsg(e))).finally(() => setLoaded(true));

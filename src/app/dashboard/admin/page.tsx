@@ -16,8 +16,13 @@ const Chips = ({ options, value, onChange }: { options: string[]; value: string;
   <div className="mb-4 flex flex-wrap gap-2">{options.map((s) => <button key={s} aria-pressed={value === s} onClick={() => onChange(s)} className={cn("rounded-full border px-3 py-1 text-xs font-semibold capitalize", value === s ? "border-primary bg-primary/10 text-primary" : "border-border hover:bg-muted")}>{s || "All"}</button>)}</div>
 );
 
+interface AdminOverview {
+  totalUsers: number; totalPatients: number; totalDoctors: number; verifiedDoctors: number; pendingDoctors: number; activeAppointments: number;
+  totalRevenue: number; paidTransactions: number; topSpecialties: { specialty: string; appointments: number; revenue: number }[];
+}
+
 function Overview() {
-  const { data, error, loading, reload } = useApi<Record<string, any>>("/admin/overview");
+  const { data, error, loading, reload } = useApi<AdminOverview>("/admin/overview");
   if (error) return <ErrorState message={error} onRetry={reload} />;
   if (loading || !data) return <div className="grid gap-4 sm:grid-cols-4">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-28" />)}</div>;
   return (
@@ -28,7 +33,7 @@ function Overview() {
       </div>
       <Card className="p-5"><h2 className="font-bold">Top medical specialties</h2>
         {data.topSpecialties.length === 0 ? <p className="mt-3 text-sm text-muted-foreground">No paid appointments yet.</p> : (
-          <ul className="mt-4 space-y-3">{data.topSpecialties.map((s: { specialty: string; appointments: number; revenue: number }) => (
+          <ul className="mt-4 space-y-3">{data.topSpecialties.map((s) => (
             <li key={s.specialty}><div className="flex justify-between text-sm"><span className="font-medium">{s.specialty}</span><span className="text-muted-foreground">{s.appointments} appts · {money(s.revenue)}</span></div>
               <div className="mt-1 h-2 rounded-full bg-muted"><div className="h-2 rounded-full bg-primary" style={{ width: `${(s.appointments / data.topSpecialties[0].appointments) * 100}%` }} /></div></li>
           ))}</ul>)}

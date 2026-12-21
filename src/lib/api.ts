@@ -10,7 +10,7 @@ export class ApiError extends Error {
 
 type Opts = { method?: string; body?: unknown; query?: Record<string, string | number | undefined | null>; signal?: AbortSignal };
 
-export async function api<T = any>(path: string, opts: Opts = {}): Promise<T> {
+export async function api<T = unknown>(path: string, opts: Opts = {}): Promise<T> {
   const qs = opts.query
     ? "?" + new URLSearchParams(Object.entries(opts.query).filter(([, v]) => v !== undefined && v !== null && v !== "").map(([k, v]) => [k, String(v)])).toString()
     : "";
