@@ -17,7 +17,7 @@ import { GoogleButton } from "@/components/auth/google-button";
 const schema = z.object({ email: z.string().email("Enter a valid email"), password: z.string().min(1, "Password is required") });
 type Form = z.infer<typeof schema>;
 
-export function landingFor(role: AuthUser["role"]) {
+function landingFor(role: AuthUser["role"]) {
   return `/dashboard/${role === "user" ? "patient" : role}`;
 }
 

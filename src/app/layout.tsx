@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
 import { Toaster } from "sonner";
 import "./globals.css";
 import { AuthProvider } from "@/providers/auth-provider";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", weight: ["600", "700", "800"] });
 
 export const metadata: Metadata = {
   title: { default: "CareSync - Telehealth & Specialist Care Booking", template: "%s | CareSync" },
@@ -18,7 +16,7 @@ const themeScript = `try{var t=localStorage.getItem('cs-theme');if(t==='dark'||(
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang="en" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="min-h-screen antialiased">
         <AuthProvider>
